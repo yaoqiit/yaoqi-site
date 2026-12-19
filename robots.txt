@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /m/admin.html
+Disallow: /.cloud/
+
+Sitemap: https://yaoqiit.cn/sitemap.xml
