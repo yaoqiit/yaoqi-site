@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>爻启官网后台</title>
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32" />
+<link rel="stylesheet" href="assets/admin-console.css?v=20261212e" />
+</head>
+<body>
+
+<!-- ================= 登录 ================= -->
+<div class="login-wrap" id="login">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <h1>爻启官网后台</h1>
+    <p class="sub">留言 · 排版 · 文章，一个入口管完</p>
+
+    <label>
+      <span>账号</span>
+      <input type="text" id="u" name="username" autocomplete="username" required />
+    </label>
+    <label>
+      <span>密码</span>
+      <input type="password" id="p" name="password" autocomplete="current-password" required />
+    </label>
+
+    <button class="btn btn-primary btn-block" type="submit" id="loginBtn" style="margin-top:6px">登录</button>
+    <p class="hint" id="loginHint" style="margin:12px 0 0;font-size:12.5px;color:#d64545;min-height:16px"></p>
+    <p class="hint" style="margin:10px 0 0;font-size:11.5px;color:#7a9186">连续输错会锁定几分钟；忘记密码需在服务器上重置。</p>
+  </form>
+</div>
+
+<!-- ================= 主界面 ================= -->
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><i></i><span>爻启官网后台</span></div>
+    <button data-tab="dash" class="on"><span>概览</span></button>
+    <button data-tab="leads"><span>客户留言</span><b class="tag-n" id="leadBadge" style="display:none"></b></button>
+    <button data-tab="layout"><span>网页排版</span></button>
+    <button data-tab="articles"><span>文章管理</span></button>
+    <div class="spacer"></div>
+    <button id="logout"><span>退出登录</span></button>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h2 id="title">概览</h2>
+      <span class="who">已登录：<b id="who"></b></span>
+    </header>
+
+    <div class="body" id="panels">
+
+      <!-- 概览 -->
+      <section data-panel="dash">
+        <div class="stats">
+          <div class="stat"><b id="s-leads">0</b><span>累计留言</span></div>
+          <div class="stat warn"><b id="s-unhandled">0</b><span>待跟进</span></div>
+          <div class="stat"><b id="s-articles">0</b><span>文章总数</span></div>
+          <div class="stat"><b id="s-drafts">0</b><span>草稿</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>运行状态</h3></div>
+          <div class="card-b" style="font-size:13px;color:#3f5a4c;line-height:2">
+            数据存储：<b id="s-store">-</b><br />
+            官网页面前台：<a href="/" target="_blank" rel="noopener">打开首页</a>　·　<a href="/m/" target="_blank" rel="noopener">手机版</a><br />
+            改完文案或板块后，前台刷新一次即可生效，不需要重新部署。
+          </div>
+        </div>
+      </section>
+
+      <!-- 留言 -->
+      <section data-panel="leads" style="display:none">
+        <div class="card">
+          <div class="card-h">
+            <h3>客户留言</h3>
+            <span class="hint">按时间倒序，最多显示 300 条</span>
+            <div class="right">
+              <input type="search" id="leadSearch" placeholder="搜称呼 / 电话 / 需求" style="width:200px" />
+              <button class="btn btn-ghost btn-sm" id="copyAll">复制全部</button>
+              <button class="btn btn-ghost btn-sm" id="refreshLeads">刷新</button>
+            </div>
+          </div>
+          <div id="leadList"></div>
+        </div>
+      </section>
+
+      <!-- 排版 -->
+      <section data-panel="layout" style="display:none">
+        <div class="layout-grid">
+          <div class="card" style="margin:0">
+            <div class="card-h"><h3>板块顺序</h3><span class="hint">↑↓ 调顺序</span></div>
+            <div class="card-b"><div class="block-list" id="blockList"></div></div>
+          </div>
+          <div id="layoutPane"></div>
+        </div>
+        <div class="sticky-bar" style="margin-top:18px;border:1px solid #e2ece7;border-radius:12px;box-shadow:0 1px 2px rgba(16,40,28,.06)">
+          <span class="state" id="saveState">已是最新</span>
+          <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">预览前台</a>
+          <button class="btn" id="saveBtn" disabled>保存并发布</button>
+        </div>
+      </section>
+
+      <!-- 文章 -->
+      <section data-panel="articles" style="display:none">
+        <div class="editor-grid">
+          <div class="card" style="margin:0">
+            <div class="card-h">
+              <h3>文章列表</h3>
+              <div class="right"><button class="btn btn-sm" id="newArt">写新文章</button></div>
+            </div>
+            <div class="art-list" id="artList"></div>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="card-h">
+              <h3>编辑</h3><span class="hint" id="artHint">新建文章</span>
+              <div class="right">
+                <button class="btn btn-danger btn-sm" id="delArt" style="display:none">删除</button>
+                <button class="btn btn-sm" id="saveArt">保存</button>
+              </div>
+            </div>
+            <div class="card-b">
+              <div class="field">
+                <label>标题</label>
+                <input type="text" id="aTitle" maxlength="120" placeholder="一句话说清这篇讲什么" />
+              </div>
+              <div style="display:flex;gap:12px">
+                <div class="field" style="flex:1">
+                  <label>分类</label>
+                  <select id="aTag">
+                    <option>行业观察</option>
+                    <option>经营干货</option>
+                    <option>运营方法</option>
+                    <option>客户故事</option>
+                    <option>公司动态</option>
+                  </select>
+                </div>
+                <div class="field" style="flex:1">
+                  <label>状态</label>
+                  <select id="aStatus">
+                    <option value="published">立即发布</option>
+                    <option value="draft">存为草稿</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>摘要<em>留空则自动取正文前 90 字</em></label>
+                <input type="text" id="aSummary" maxlength="200" placeholder="列表页显示的一句话简介" />
+              </div>
+              <div class="field">
+                <label>正文<em>支持 # 标题、- 列表、**加粗**、`代码`、> 引用</em></label>
+                <textarea id="aContent" rows="14" placeholder="## 小标题&#10;&#10;正文段落…"></textarea>
+              </div>
+              <div class="field">
+                <label>预览</label>
+                <div class="preview" id="aPreview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/admin-console.js?v=20261212e" defer></script>
+</body>
+</html>

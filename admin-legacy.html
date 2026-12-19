@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>后台｜烟台爻启网络科技</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#16a34a" />
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/styles.css?v=20261212e" />
+<link rel="stylesheet" href="assets/admin.css?v=20261212e" />
+</head>
+<body class="admin-body">
+
+<header class="admin-top">
+  <div class="admin-top-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo-square.png" alt="爻启网络科技" width="40" height="40" decoding="async" />
+      <span class="brand-text">
+        <strong>爻启后台</strong>
+        <small>文章与留资管理</small>
+      </span>
+    </a>
+    <div class="at-actions">
+      <span class="at-user" id="whoami"></span>
+      <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">查看官网</a>
+      <button class="btn btn-outline" id="btnSignOut" type="button" hidden>退出</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 登录 ============ -->
+<section class="login-wrap" id="loginView">
+  <div class="login-card">
+    <img class="brand-logo lg" src="assets/logo-square.png" alt="爻启网络科技" width="56" height="56" />
+    <h1>后台登录</h1>
+    <p class="login-sub">用邮箱接收验证码登录。只有管理员能进入这个页面。</p>
+
+    <form id="loginForm" novalidate>
+      <label class="field">
+        <span>邮箱</span>
+        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" />
+      </label>
+
+      <div class="code-row" id="codeRow" hidden>
+        <label class="field">
+          <span>验证码 <em id="codeSentTo"></em></span>
+          <input type="text" id="loginCode" placeholder="邮箱里收到的验证码" autocomplete="one-time-code" inputmode="numeric" maxlength="8" />
+        </label>
+        <button class="btn btn-outline code-resend" type="button" id="btnResend" disabled>重新发送</button>
+      </div>
+
+      <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
+
+      <button class="btn btn-primary btn-block btn-lg" type="submit" id="btnLogin">发送验证码</button>
+    </form>
+
+    <p class="login-foot">第一次登录的账号会自动成为本站管理员。</p>
+  </div>
+</section>
+
+<!-- ============ 主体 ============ -->
+<section class="admin-shell" id="appView" hidden>
+  <div class="adm-tabs" role="tablist" aria-label="后台模块">
+    <button class="adm-tab is-on" data-tab="posts" role="tab" aria-selected="true" type="button">文章管理</button>
+    <button class="adm-tab" data-tab="leads" role="tab" aria-selected="false" type="button">客户留资<span class="badge" id="leadBadge">0</span></button>
+    <button class="btn btn-primary adm-new" id="btnNew" type="button">+ 写新文章</button>
+  </div>
+
+  <!-- 文章 -->
+  <div class="adm-panel" id="panelPosts">
+    <div class="adm-toolbar">
+      <span class="adm-count" id="postCount">加载中…</span>
+      <button class="btn btn-outline btn-sm" id="btnReloadPosts" type="button">刷新</button>
+    </div>
+    <div class="adm-list" id="postList"></div>
+
+    <form class="editor" id="editor" hidden novalidate>
+      <div class="ed-head">
+        <h2 id="edHeading">写新文章</h2>
+        <button class="btn btn-ghost btn-sm" id="btnCloseEditor" type="button">收起</button>
+      </div>
+
+      <label class="field">
+        <span>标题</span>
+        <input type="text" id="edPostTitle" maxlength="80" placeholder="例如：奶茶店做点单小程序，先想清楚这 5 件事" />
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>分类</span>
+          <select id="edPostTag">
+            <option value="行业观察">行业观察</option>
+            <option value="经营干货">经营干货</option>
+            <option value="运营方法">运营方法</option>
+            <option value="案例复盘">案例复盘</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>状态</span>
+          <select id="edPostStatus">
+            <option value="published">已发布（官网可见）</option>
+            <option value="draft">草稿（仅后台可见）</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>摘要 <em>一句话，会显示在列表卡片上</em></span>
+        <input type="text" id="edPostSummary" maxlength="120" placeholder="例如：这五个问题没想清楚，做出来也没人用。" />
+      </label>
+
+      <label class="field">
+        <span>正文 <em>支持 ## 小标题、- 列表、**加粗**、&gt; 引用</em></span>
+        <textarea id="edPostContent" rows="16" placeholder="## 先说结论&#10;&#10;正文段落……&#10;&#10;- 第一条&#10;- 第二条"></textarea>
+      </label>
+
+      <div class="ed-actions">
+        <button class="btn btn-primary btn-lg" type="submit" id="btnSavePost">保存</button>
+        <button class="btn btn-outline" type="button" id="btnPreview">预览效果</button>
+        <span class="ed-hint" id="edHint"></span>
+      </div>
+
+      <div class="ed-preview" id="edPreview" hidden></div>
+    </form>
+  </div>
+
+  <!-- 留资 -->
+  <div class="adm-panel" id="panelLeads" hidden>
+    <div class="adm-toolbar">
+      <span class="adm-count" id="leadCount">加载中…</span>
+      <button class="btn btn-outline btn-sm" id="btnReloadLeads" type="button">刷新</button>
+      <button class="btn btn-outline btn-sm" id="btnCopyLeads" type="button">复制全部（Excel 可粘贴）</button>
+    </div>
+    <div class="adm-list" id="leadList"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/sharecode.js?v=20261212e" defer></script>
+<script src="assets/vendor/workbuddy-cloud.js?v=20261212e" defer></script>
+<script src="assets/cloud.js?v=20261212e" defer></script>
+<script src="assets/admin.js?v=20261212e" defer></script>
+</body>
+</html>

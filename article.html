@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>文章已迁移｜烟台爻启网络科技</title>
+<meta name="description" content="文章已迁移到独立静态地址，请从文章列表进入。" />
+<meta name="robots" content="noindex,follow" />
+<link rel="canonical" href="https://yaoqiit.cn/articles.html" />
+<meta name="theme-color" content="#16a34a" />
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/styles.css?v=20261212e" />
+</head>
+<body>
+
+<main>
+  <section class="section article-section">
+    <div class="wrap wrap-narrow">
+      <div class="article">
+        <div class="article-head">
+          <h1>文章搬到新地址了</h1>
+        </div>
+        <div class="article-body">
+          <p>为了打开更快、也方便搜索引擎收录，每篇文章现在都有独立的静态地址（形如 <code>/article/文章名.html</code>）。</p>
+          <p>旧链接 <code>article.html?id=…</code> 服务器会自动跳转过去。如果你看到这个页面，说明跳转没有生效，直接点下面的按钮即可。</p>
+        </div>
+        <div class="article-cta">
+          <div><strong>找某一篇？</strong><p>全部文章都在列表里，微信 / 电话 156 0535 0855 也能直接问我要。</p></div>
+          <a class="btn btn-primary" href="articles.html">去文章列表</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* 旧链接 ?id=N → 静态页。自有服务器上 nginx 已 301，这里是平台托管的兜底。 */
+(function () {
+  var MAP = {"1":"980-yuan-mini-program-cost","2":"ordering-mini-program-5-questions","3":"mini-program-no-users-3-reasons"};
+  var id = null;
+  try { id = new URLSearchParams(location.search).get('id'); } catch (e) {}
+  var slug = id && MAP[id];
+  location.replace(slug ? 'article/' + slug + '.html' : 'articles.html');
+})();
+</script>
+</body>
+</html>

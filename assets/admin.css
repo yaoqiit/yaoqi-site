@@ -1,0 +1,297 @@
+/* ===========================================================
+   后台样式（文章 / 留资）
+   =========================================================== */
+
+/* 关键：类选择器的 display 会盖掉浏览器默认的 [hidden]{display:none}，
+   导致 loginView / panelPosts 等隐藏失败（登录后不跳转就是这个问题）。 */
+[hidden] { display: none !important; }
+
+.admin-body {
+  background: #f7f5fc;
+  min-height: 100vh;
+}
+
+.admin-top {
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.admin-top-inner {
+  width: min(1080px, 100% - 32px);
+  margin-inline: auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.at-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.at-user {
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.at-actions .btn { padding: 9px 16px; font-size: 13.5px; }
+
+/* ---------------- 登录 ---------------- */
+.login-wrap {
+  min-height: calc(100dvh - 68px);
+  display: grid;
+  place-items: center;
+  padding: 40px 20px 70px;
+}
+.login-card {
+  width: min(430px, 100%);
+  background: #fff;
+  border-radius: 28px;
+  padding: 38px 32px 30px;
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--line);
+  text-align: center;
+}
+.brand-logo.lg {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+}
+.login-card h1 { font-size: 23px; letter-spacing: -.02em; }
+.login-sub { font-size: 13.5px; color: var(--muted); margin: 8px 0 26px; line-height: 1.7; }
+.http-note {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #8a5a12;
+  background: #fff8e8;
+  border: 1px solid #f6e0b5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: -14px 0 20px;
+  text-align: left;
+}
+.login-card .field { text-align: left; }
+.login-card .field input { font-size: 15px; }
+.code-row { text-align: left; }
+.code-row .field { margin-bottom: 10px; }
+.code-resend { width: 100%; margin-bottom: 16px; }
+.login-msg {
+  min-height: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 4px 0 14px;
+  color: var(--muted);
+}
+.login-msg.ok { color: #0a8f70; font-weight: 650; }
+.login-msg.bad { color: #d92d5e; font-weight: 650; }
+.login-foot { font-size: 12px; color: #a49dbd; margin-top: 18px; }
+
+/* ---------------- 主体 ---------------- */
+.admin-shell {
+  width: min(1080px, 100% - 32px);
+  margin: 26px auto 80px;
+}
+
+.adm-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.adm-tab {
+  border: 0;
+  background: transparent;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .18s, color .18s;
+}
+.adm-tab:hover { background: rgba(22, 163, 74, .08); }
+.adm-tab.is-on { background: var(--ink); color: #fff; }
+.adm-tab .badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+}
+.adm-new { margin-left: auto; padding: 10px 20px; font-size: 14px; }
+
+.adm-panel { display: block; }
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.adm-count { font-size: 13px; color: var(--muted); margin-right: auto; }
+.btn-sm { padding: 8px 15px; font-size: 13px; }
+
+.adm-list { display: grid; gap: 10px; }
+
+.adm-row {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
+  transition: box-shadow .2s, transform .2s;
+}
+.adm-row:hover { box-shadow: var(--shadow-md), inset 0 0 0 1px #e6ddff; }
+.ar-body { flex: 1; min-width: 0; }
+.ar-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  display: block;
+  color: var(--ink);
+}
+.ar-title:hover { color: var(--violet-deep); }
+.ar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  align-items: center;
+}
+.ar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.ar-actions .btn { padding: 7px 13px; font-size: 12.5px; }
+
+.pill-state {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef0f5;
+  color: #6b6484;
+}
+.pill-state.on { background: rgba(0, 199, 154, .14); color: #0a8f70; }
+.pill-state.off { background: rgba(120, 110, 150, .14); color: #6b6484; }
+
+.ar-empty, .lead-empty {
+  background: #fff;
+  border-radius: 16px;
+  padding: 34px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ---------------- 编辑器 ---------------- */
+.editor {
+  background: #fff;
+  border-radius: 22px;
+  padding: 26px 24px;
+  box-shadow: var(--shadow-md), inset 0 0 0 1px var(--line);
+  margin-top: 16px;
+}
+.ed-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.ed-head h2 { font-size: 18px; margin-right: auto; }
+.editor .field select {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fbfaff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.editor .field select:focus {
+  outline: none;
+  border-color: #8ddcb0;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, .13);
+}
+.editor textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.85; }
+.ed-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ed-hint { font-size: 12.5px; color: var(--muted); }
+.ed-hint.ok { color: #0a8f70; font-weight: 650; }
+.ed-hint.bad { color: #d92d5e; font-weight: 650; }
+.ed-preview {
+  margin-top: 20px;
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: #fbfaff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ed-preview h3 { font-size: 17px; margin: 18px 0 8px; }
+.ed-preview h3:first-child { margin-top: 0; }
+.ed-preview h4 { font-size: 15.5px; margin: 14px 0 6px; }
+.ed-preview p { font-size: 14.5px; line-height: 1.9; color: var(--ink-2); margin: 9px 0; }
+.ed-preview ul { margin: 10px 0; padding-left: 20px; list-style: disc; }
+.ed-preview li { font-size: 14.5px; line-height: 1.9; color: var(--ink-2); margin: 5px 0; }
+.ed-preview blockquote {
+  margin: 12px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--violet);
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  border-radius: 0 10px 10px 0;
+}
+
+/* ---------------- 留资 ---------------- */
+.lead-row { align-items: flex-start; }
+.lead-main { flex: 1; min-width: 0; }
+.lead-name { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lead-type {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--violet-deep);
+  background: rgba(22, 163, 74, .11);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.lead-contact { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 7px; font-size: 14px; }
+.lead-contact a { font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+.lead-contact a:hover { color: var(--violet-deep); }
+.lead-contact .lc-wechat { color: var(--muted); font-size: 13px; }
+.lead-msg {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  background: #fbfaff;
+  border-radius: 12px;
+  padding: 10px 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lead-time { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .admin-top-inner { height: 62px; }
+  .at-user { display: none; }
+  .adm-tabs { border-radius: 20px; padding: 7px; }
+  .adm-new { width: 100%; margin: 6px 0 0; }
+  .adm-row { flex-direction: column; }
+  .ar-actions { width: 100%; }
+  .ar-actions .btn { flex: 1; }
+  .editor { padding: 20px 16px; }
+  .login-card { padding: 30px 22px 24px; }
+}
